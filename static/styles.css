@@ -1,0 +1,355 @@
+:root {
+  --bg: #0b0c10;
+  --surface: #111318;
+  --text: #e8eaed;
+  --muted: #a6adbb;
+  --primary: #7c5cff;
+  --primary-600: #6d4bff;
+  --border: #23252d;
+  --shadow: 0 8px 30px rgba(0,0,0,0.35);
+}
+
+:root.light {
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --text: #0b0c10;
+  --muted: #4b5563;
+  --primary: #6b5cff;
+  --primary-600: #5a49ff;
+  --border: #e7e9ee;
+  --shadow: 0 10px 25px rgba(2,6,23,0.08);
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: radial-gradient(1200px 800px at 20% -20%, rgba(124,92,255,0.08), transparent 40%),
+              radial-gradient(1000px 700px at 120% -30%, rgba(124,92,255,0.10), transparent 45%),
+              var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* Layout */
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: saturate(180%) blur(10px);
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(0,0,0,0.12), transparent), var(--bg);
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+}
+
+.app-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.app-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  grid-template-areas:
+    "form reminders"
+    "voice reminders"
+    "gk   reminders"
+    "log  reminders";
+  gap: 20px;
+  padding: 24px 0 40px;
+}
+
+.reminder-card { grid-area: form; }
+.reminders-card { grid-area: reminders; }
+.voice-card    { grid-area: voice; }
+.gk-card       { grid-area: gk; }
+.log-card      { grid-area: log; }
+
+/* Cards */
+.card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent 60%), var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  overflow: clip;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px 0 16px;
+}
+
+.reminder-card .card-title,
+.voice-card .card-title,
+.gk-card .card-title,
+.log-card .card-title {
+  display: block;
+  padding: 14px 16px 0 16px;
+}
+
+/* Sections */
+.section-subtitle {
+  margin: 0 0 8px 0;
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+/* Form */
+.reminder-form {
+  padding: 12px 16px 16px;
+  display: grid;
+  gap: 12px;
+}
+
+.form-row {
+  display: grid;
+  gap: 8px;
+}
+
+label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+input[type="text"],
+input[type="number"],
+input[type="time"],
+textarea {
+  width: 100%;
+  padding: 12px 12px;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+  resize: vertical;
+}
+
+textarea[readonly] { resize: none; }
+
+input::placeholder,
+textarea::placeholder {
+  color: color-mix(in oklab, var(--muted) 70%, transparent);
+}
+
+input:focus, textarea:focus {
+  border-color: color-mix(in oklab, var(--primary) 60%, var(--border));
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--primary) 20%, transparent);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.segmented {
+  display: inline-flex;
+  gap: 6px;
+  background: transparent;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+}
+
+.segment {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  user-select: none;
+  color: var(--muted);
+  transition: color .2s, background .2s, border-color .2s;
+}
+
+.segment input {
+  appearance: none;
+  width: 0;
+  height: 0;
+  position: absolute;
+  opacity: 0;
+}
+
+.segment span {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.segment input:checked + span { color: var(--text); }
+.segment:hover { background: color-mix(in oklab, var(--border) 60%, transparent); }
+
+/* Buttons */
+.primary-button,
+.secondary-button,
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, color-mix(in oklab, var(--primary) 14%, transparent), transparent 70%), var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  letter-spacing: .2px;
+  cursor: pointer;
+  transition: transform .05s ease, box-shadow .2s, background .2s, border-color .2s;
+}
+
+.secondary-button { background: transparent; }
+.icon-button { height: 36px; padding: 0 10px; }
+
+.primary-button:hover,
+.secondary-button:hover,
+.icon-button:hover {
+  border-color: color-mix(in oklab, var(--primary) 40%, var(--border));
+  box-shadow: 0 6px 18px color-mix(in oklab, var(--primary) 14%, transparent);
+}
+
+.primary-button:active,
+.secondary-button:active,
+.icon-button:active { transform: translateY(1px); }
+
+/* Lists and log */
+.reminders-list {
+  list-style: none;
+  margin: 0;
+  padding: 8px 8px 12px;
+  display: grid;
+  gap: 8px;
+}
+
+.reminder-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: color-mix(in oklab, var(--surface) 85%, transparent);
+}
+
+.reminder-meta { display: flex; flex-direction: column; gap: 2px; }
+
+.reminder-title {
+  font-weight: 600;
+  font-size: 14px;
+  margin: 0;
+}
+
+.reminder-sub {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.voice-grid {
+  padding: 12px 16px 16px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.voice-block {
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  background: color-mix(in oklab, var(--surface) 90%, transparent);
+}
+
+.gk-answer {
+  margin: 12px 16px 16px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: color-mix(in oklab, var(--surface) 85%, transparent);
+  min-height: 44px;
+}
+
+.log {
+  padding: 12px 16px 16px;
+  display: grid;
+  gap: 8px;
+  max-height: 340px;
+  overflow: auto;
+}
+
+.log-entry {
+  font-size: 13px;
+  color: var(--text);
+  background: color-mix(in oklab, var(--surface) 85%, transparent);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+.hidden { display: none; }
+
+/* Footer */
+.app-footer {
+  border-top: 1px solid var(--border);
+  padding: 18px 0 28px;
+  color: var(--muted);
+}
+
+/* Responsive */
+@media (max-width: 980px) {
+  .app-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "form"
+      "reminders"
+      "voice"
+      "gk"
+      "log";
+  }
+  .voice-grid { grid-template-columns: 1fr; }
+  .log { max-height: none; }
+}
+
+/* Light mode subtle paper effect */
+:root.light .card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.8), rgba(255,255,255,0.7));
+}
+
+/* Scrollbar */
+.log::-webkit-scrollbar,
+.reminders-list::-webkit-scrollbar { width: 10px; }
+.log::-webkit-scrollbar-thumb,
+.reminders-list::-webkit-scrollbar-thumb {
+  background: color-mix(in oklab, var(--border) 70%, transparent);
+  border-radius: 999px;
+}

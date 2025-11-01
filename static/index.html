@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Offline AI Assistant</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-content">
+      <h1 class="app-title">Offline AI Assistant</h1>
+      <button id="themeToggle" class="icon-button" aria-label="Toggle theme" title="Toggle theme">
+        <span class="icon">🌓</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container app-grid">
+    <!-- Reminders & Alarms -->
+    <section class="card reminder-card" aria-labelledby="reminder-form-title">
+      <h2 id="reminder-form-title" class="card-title">Reminders & Alarms</h2>
+      <form id="reminderForm" class="reminder-form" autocomplete="off">
+        <div class="form-row">
+          <label for="message">Reminder message</label>
+          <input type="text" id="message" name="message" placeholder="e.g., Stretch, drink water" required>
+        </div>
+
+        <div class="form-row">
+          <label>Type</label>
+          <div class="segmented">
+            <label class="segment">
+              <input type="radio" name="mode" value="timer" checked>
+              <span>Timer</span>
+            </label>
+            <label class="segment">
+              <input type="radio" name="mode" value="alarm">
+              <span>Alarm</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-grid" id="timerInputs">
+          <div class="form-row">
+            <label for="minutes">Minutes</label>
+            <input type="number" id="minutes" name="minutes" min="0" placeholder="0">
+          </div>
+          <div class="form-row">
+            <label for="seconds">Seconds</label>
+            <input type="number" id="seconds" name="seconds" min="0" max="59" placeholder="30">
+          </div>
+        </div>
+
+        <div class="form-row hidden" id="alarmInputs">
+          <label for="alarmTime">Alarm time</label>
+          <input type="time" id="alarmTime" name="alarmTime">
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="primary-button">Set Reminder</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Active Reminders -->
+    <section class="card reminders-card" aria-labelledby="active-reminders-title">
+      <div class="card-header">
+        <h2 id="active-reminders-title" class="card-title">Active Reminders</h2>
+        <button id="stopAll" class="secondary-button" type="button">Stop All</button>
+      </div>
+      <ul id="remindersList" class="reminders-list" aria-live="polite" aria-relevant="additions removals"></ul>
+    </section>
+
+    <!-- Voice Features -->
+    <section class="card voice-card" aria-labelledby="voice-title">
+      <h2 id="voice-title" class="card-title">Voice Features</h2>
+      <div class="voice-grid">
+        <div class="voice-block">
+          <h3 class="section-subtitle">Speech-to-Text</h3>
+          <div class="stt-controls">
+            <button id="micButton" class="primary-button" type="button" aria-pressed="false">
+              🎤 Start Listening
+            </button>
+          </div>
+          <div class="form-row">
+            <label for="sttTranscript">Transcript</label>
+            <textarea id="sttTranscript" rows="4" placeholder="Your speech will appear here..." readonly></textarea>
+          </div>
+        </div>
+
+        <div class="voice-block">
+          <h3 class="section-subtitle">Text-to-Speech</h3>
+          <div class="form-row">
+            <label for="ttsText">Text to speak</label>
+            <textarea id="ttsText" rows="4" placeholder="Type something to be spoken aloud..."></textarea>
+          </div>
+          <div class="form-actions">
+            <button id="speakButton" class="secondary-button" type="button">Speak</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- General Knowledge Q&A -->
+    <section class="card gk-card" aria-labelledby="gk-title">
+      <h2 id="gk-title" class="card-title">General Knowledge Q&A</h2>
+      <form id="gkForm" class="reminder-form" autocomplete="off">
+        <div class="form-row">
+          <label for="gkQuestion">Ask a question</label>
+          <input type="text" id="gkQuestion" name="gkQuestion" placeholder="e.g., What is the capital of Japan?" required>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="primary-button">Ask</button>
+        </div>
+      </form>
+      <div id="gkAnswer" class="gk-answer" aria-live="polite"></div>
+    </section>
+
+    <!-- Notifications / Log -->
+    <section class="card log-card" aria-labelledby="log-title">
+      <h2 id="log-title" class="card-title">Notifications</h2>
+      <div id="log" class="log" aria-live="polite" aria-atomic="false"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container">
+      <small>Runs offline. Powered by Python + Flask backend.</small>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

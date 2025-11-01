@@ -1,0 +1,14 @@
+
+*.bin
+*.gguf
+*.pth
+*.pt
+*.ckpt
+*.zip
+*.tar
+*.gz
+/models/
+/.cache/
+/__pycache__/
+/venv/
+/node_modules/
